@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun Sevgilim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Patrick+Hand&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* --- GENEL AYARLAR --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Patrick Hand', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- UÇUŞAN NESNELER --- */
+        .floating-item {
+            position: absolute;
+            bottom: -10vh;
+            animation: floatUp linear infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        .c1 { left: 10%; font-size: 30px; animation-duration: 7s; }
+        .c2 { left: 25%; font-size: 50px; animation-duration: 10s; }
+        .c3 { left: 40%; font-size: 40px; animation-duration: 6s; }
+        .c4 { left: 60%; font-size: 35px; animation-duration: 8s; }
+        .c5 { left: 80%; font-size: 45px; animation-duration: 9s; }
+        .c6 { left: 90%; font-size: 25px; animation-duration: 11s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- GİRİŞ EKRANI --- */
+        #intro-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            max-width: 350px;
+            width: 90%;
+            opacity: 0; 
+            transform: scale(0.8);
+            transition: all 1s ease-out;
+            display: block;
+        }
+        #intro-container.show { opacity: 1; transform: scale(1); }
+
+        .dog-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .letter-hint {
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ff6b81;
+            display: inline-block;
+            margin-top: -20px;
+            position: relative;
+            z-index: 12;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            animation: wiggle 2s infinite;
+        }
+        @keyframes wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+        .btn-container { margin-top: 30px; display: flex; justify-content: space-around; height: 50px; }
+        .btn { padding: 10px 30px; border: none; border-radius: 50px; font-size: 1.2rem; cursor: pointer; font-family: 'Patrick Hand', cursive; }
+        .btn-yes { background: #ff4757; color: white; box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3); }
+        .btn-no { background: #dcdcdc; color: #555; position: absolute; right: 40px; transition: 0.3s; }
+
+        /* --- MEKTUP EKRANI --- */
+        #letter-container {
+            display: none;
+            z-index: 20;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 85%;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            background-image: linear-gradient(#f1f1f1 1px, transparent 1px);
+            background-size: 100% 1.5em;
+            text-align: left;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .couple-photo {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: block;
+        }
+
+        .letter-content h1 { font-family: 'Dancing Script', cursive; color: #ff4757; text-align: center; margin-top: 0; }
+        .letter-content p { font-family: 'Poppins', sans-serif; font-size: 0.95rem; line-height: 1.8; color: #333; margin-bottom: 15px; }
+        .close-btn { display: block; margin: 20px auto 0; background: #ff4757; color: white; text-align: center; width: fit-content; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="muzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="floating-item c1">❤️</div>
+    <div class="floating-item c2">🎈</div>
+    <div class="floating-item c3">❤️</div>
+    <div class="floating-item c4">🌸</div>
+    <div class="floating-item c5">❤️</div>
+    <div class="floating-item c6">💖</div>
+
+    <div id="intro-container">
+        <img src="kopek.jpg" alt="Sevimli Köpek" class="dog-img" onerror="this.src='https://images.unsplash.com/photo-1591768575198-88dac53fbd0a?q=80&w=300'">
+        
+        <div class="letter-hint">
+            <p style="margin:0; color:#ff4757; font-weight:bold;">Lütfen beni aç...</p>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-yes" id="yesBtn">Aç ❤️</button>
+            <button class="btn btn-no" id="noBtn">Açma</button>
+        </div>
+    </div>
+
+    <div id="letter-container">
+        <img src="foto.1.jpg" alt="Sevgilim ve Ben" class="couple-photo" onerror="this.style.display='none'"> 
+
+        <div class="letter-content">
+            <h1>Doğum Günün Kutlu Olsun Sevgilim...</h1>
+            <p>Öncelikle iyi kiii doğduun bitaneem doğum günün kutlu olsuunn bugün benim biricik sevgilim hayatımın anlamı doğmuş seni çok seviyorum sana çok aşığım sana olan sevgim anlatmakla bitmez. Bazen kelimelere dökmekte bile zorlanıyorum, bugün en mutlu olduğun günlerden biri ve ben bugün o mutluluğunu daha da arttırmak için elimden geleni yapacağım senin mutlu olman için her şeyi yaparım yeter ki sen mutlu ol eğer sen mutluysan bende mutluyumdur. </p>
+            <p>Bu zamana kadar güzel yol katettik ve bu zamana kadar da sana olan sevgim hep arttı hep artmaya da devam edicek. Yeri gelir mutlu oluruz yeri gelir beraber üzülürüz yeri gelir beraber de ağlarız ilerde, ama ne olursa olsun seni hep seveceğim ben senle beraber büyüdüm sen benle beraber büyüdün birlikte büyüdük olgunlaştık(mesela sakalım çıkmıyordu ama artık çıkıyor KSMXMCMCMXMZMSDMSM) yeri gelir ilerde büyük kavgalar da ederiz ama her kavganın sonunda yine sana aşık olarak bulucam kendimi.</p>
+            <p>Unutma sevgilim başkasıyla gülmeyi seninle kavga etmeye tercih etmeyeceğim. Senle önümüze gelen her şeye razıyım, yol zorlu olabilir ama hiç umrumda değil senleyim çünkü ve inanıyorum ki önümüze çıkan engelleri bir bir aşacağız ve sonunda iyi ki diyeceğiz. Bundan sonraki doğum günlerinde de Allah’ın izniyle hep yanında olacağım sevgilim, seni çok seviyorum sana çok aşığım doğum günün kutlu olsun iyi ki doğdun iyi ki varsın iyi ki benimlesin nice bizli yıllaraa…</p>
+            <p style="text-align: center; font-weight: bold; color: #ff4757;">İyi ki doğdun sevgilim… İyi ki benimlesin.</p>
+        </div>
+        
+        <button class="btn close-btn" onclick="alert('Seni Çok Seviyorum!')">Seni Seviyorum</button>
+    </div>
+
+    <script>
+        // Müzik Başlatma Fonksiyonu
+        function playMusic() {
+            var audio = document.getElementById("bg-music");
+            audio.volume = 0.5; // Ses düzeyi %50
+            audio.play().catch(function(error) {
+                console.log("Müzik otomatik başlamadı, tıklama bekleniyor.");
+            });
+        }
+
+        // Sayfada herhangi bir yere tıklandığında müziği başlat
+        document.body.addEventListener('click', function() {
+            playMusic();
+        }, { once: true }); // Sadece ilk tıklamada çalışır
+
+        // Sayfa açılınca köpeğin gelmesi
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('intro-container').classList.add('show');
+            }, 2000); 
+        };
+
+        // KAÇAN BUTON
+        const noBtn = document.getElementById('noBtn');
+        function kacButon() {
+            const maxX = window.innerWidth - 100;
+            const maxY = window.innerHeight - 50;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        noBtn.addEventListener('mouseover', kacButon);
+        noBtn.addEventListener('touchstart', kacButon);
+
+        // MEKTUBU AÇMA
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            // Butona basınca da müziği garantile
+            playMusic();
+
+            document.getElementById('intro-container').style.display = 'none';
+            noBtn.style.display = 'none';
+            const letter = document.getElementById('letter-container');
+            letter.style.display = 'block';
+            
+            letter.animate([
+                { transform: 'scale(0.5)', opacity: 0 },
+                { transform: 'scale(1)', opacity: 1 }
+            ], { duration: 600, easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)' });
+        });
+    </script>
+</body>
+</html>
